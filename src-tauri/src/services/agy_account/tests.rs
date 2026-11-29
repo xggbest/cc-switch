@@ -8,6 +8,7 @@ use super::*;
 #[derive(Default)]
 struct MemoryLogin {
     value: StdMutex<Option<String>>,
+    reads: StdMutex<usize>,
     writes: StdMutex<usize>,
     locked: StdMutex<bool>,
     post_write_read_failures: StdMutex<usize>,
@@ -15,6 +16,7 @@ struct MemoryLogin {
 
 impl AgyLoginStore for MemoryLogin {
     fn read(&self) -> Result<Option<String>, AppError> {
+        *self.reads.lock().unwrap() += 1;
         if *self.locked.lock().unwrap() {
             return Err(AppError::Config("test keychain is locked".into()));
         }
@@ -620,6 +622,25 @@ async fn removing_from_cc_switch_never_touches_the_keychain() {
     assert_eq!(live_sub(&login).as_deref(), Some("bob"));
 }
 
+#[test]
+fn tasklist_parser_matches_exact_agy_executable_only() {
+    assert!(has_agy_in_tasklist(
+        "\"agy.exe\",\"1234\",\"Console\",\"1\",\"50,000 K\"\r\n"
+    ));
+    assert!(has_agy_in_tasklist(
+        "  \"AGY.EXE\",\"5678\",\"Console\",\"1\",\"42,000 K\""
+    ));
+    assert!(!has_agy_in_tasklist(
+        "INFO: No tasks are running which match the specified criteria.\r\n"
+    ));
+    assert!(!has_agy_in_tasklist(
+        "信息: 没有运行的任务匹配指定标准。\r\n"
+    ));
+    assert!(!has_agy_in_tasklist(
+        "\"agy-node.exe\",\"12\",\"Console\",\"1\",\"10,000 K\"\n\"antigravity.exe\",\"34\",\"Console\",\"1\",\"20,000 K\"\n\"myagy.exe\",\"56\",\"Console\",\"1\",\"30,000 K\"\n"
+    ));
+}
+
 #[tokio::test]
 async fn unknown_login_flow_reports_an_error() {
     let (_dir, _login, manager) = manager();
@@ -650,4 +671,48 @@ async fn an_unreadable_account_file_is_kept_instead_of_overwritten() {
         crate::test_support::dir_holds_file_with(dir.path(), &unreadable),
         "the unreadable account file was overwritten"
     );
+}
+
+#[tokio::test]
+async fn last_quota_reads_stored_snapshot_without_touching_keychain() {
+    use crate::services::subscription::{CredentialStatus, QuotaTier};
+
+    let (_dir, login, manager) = manager();
+    add(&manager, "alice").await;
+    add(&manager, "bob").await;
+    *login.locked.lock().unwrap() = true;
+
+    let saved = SubscriptionQuota {
+        tool: "agy".into(),
+        credential_status: CredentialStatus::Valid,
+        credential_message: None,
+        success: true,
+        tiers: vec![QuotaTier {
+            name: "agy_gemini_five_hour".into(),
+            utilization: 35.0,
+            resets_at: Some("2026-10-21T04:16:37Z".into()),
+            used_value_usd: None,
+            max_value_usd: None,
+        }],
+        extra_usage: None,
+        reset_credits: None,
+        credits_balance: None,
+        plan_name: None,
+        error: None,
+        queried_at: Some(1_700_000_000_000),
+    };
+    manager.record_quota("alice", &saved).await;
+
+    let alice = manager.last_quota("alice").await.expect("stored snapshot");
+    assert!(alice.success);
+    assert_eq!(alice.queried_at, Some(1_700_000_000_000));
+    assert_eq!(alice.tiers.len(), 1);
+    assert!(manager.last_quota("bob").await.is_none());
+    assert!(manager.last_quota("missing").await.is_none());
+    assert_eq!(
+        *login.reads.lock().unwrap(),
+        0,
+        "读取本地快照不应触发钥匙串读取"
+    );
+    assert_eq!(*login.writes.lock().unwrap(), 0);
 }
