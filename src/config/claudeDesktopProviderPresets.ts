@@ -1117,8 +1117,6 @@ export const claudeDesktopProviderPresets: ClaudeDesktopProviderPreset[] = [
     apiFormat: "anthropic",
     modelRoutes: passthroughRoutes(true),
     endpointCandidates: ["https://www.dmxapi.cn", "https://api.dmxapi.cn"],
-    isPartner: true,
-    partnerPromotionKey: "dmxapi",
     icon: "dmxapi",
   },
   {
@@ -2593,6 +2591,25 @@ export const claudeDesktopProviderPresets: ClaudeDesktopProviderPreset[] = [
     ),
     endpointCandidates: ["https://api.commandcode.ai/provider"],
     icon: "commandcode",
+  },
+  {
+    name: "OpenKodo",
+    websiteUrl: "https://openkodo.ai",
+    apiKeyUrl: "https://openkodo.ai/dashboard/keys",
+    category: "third_party",
+    // 同 Claude Code 预设：Claude 型号不是每档套餐都有，三档都映射到
+    // DeepSeek V4.1 Flash（窗口 1M）；同一接口已用 Lite 真 Key 测过，桌面版本身未测（2026-12-16）
+    baseUrl: "https://api.openkodo.ai",
+    mode: "proxy",
+    apiFormat: "anthropic",
+    modelRoutes: brandedRoutes(
+      "deepseek-v4.1-flash-1214",
+      "deepseek-v4.1-flash-1214",
+      "deepseek-v4.1-flash-1214",
+      true,
+    ),
+    endpointCandidates: ["https://api.openkodo.ai"],
+    icon: "openkodo",
   },
   {
     name: "SoruxGPT",

@@ -353,20 +353,7 @@ const kimiModels = (): OpenCodeProviderConfig["models"] => ({
   // 2026-11-03 盘点：K2 系列 2026-10-31 起对新用户停售、2026-12 月底
   // 退役；默认改 K 系旗舰 kimi-k3.1-pro（1M 上下文）
   "kimi-k3.1-pro": { name: "Kimi K3.1 Pro", reasoning: true },
-  "kimi-k2.7-code": { name: "Kimi K2.7 Code", reasoning: true },
   "kimi-k3": { name: "Kimi K3", reasoning: true },
-  "kimi-k2.7-code-highspeed": {
-    name: "Kimi K2.7 Code HighSpeed",
-    reasoning: true,
-    limit: { context: 262144, output: 262144 },
-    modalities: { input: ["text", "image"], output: ["text"] },
-  },
-  "kimi-k2.6": {
-    name: "Kimi K2.6",
-    reasoning: true,
-    limit: { context: 262144, output: 262144 },
-    modalities: { input: ["text", "image"], output: ["text"] },
-  },
 });
 
 const kimiForCodingModels = (): OpenCodeProviderConfig["models"] => ({
@@ -2246,8 +2233,6 @@ export const opencodeProviderPresets: OpenCodeProviderPreset[] = [
       models: aiCodeMirrorModels(),
     },
     category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "dmxapi",
     templateValues: {
       apiKey: {
         label: "API Key",
@@ -3698,6 +3683,58 @@ export const opencodeProviderPresets: OpenCodeProviderPreset[] = [
       apiKey: {
         label: "API Key",
         placeholder: "",
+        editorValue: "",
+      },
+    },
+  },
+  {
+    name: "OpenKodo",
+    websiteUrl: "https://openkodo.ai",
+    apiKeyUrl: "https://openkodo.ai/dashboard/keys",
+    // 文档 openkodo.ai/docs/api：Chat Completions 走 /v1。只列 Lite 起每档套餐都含的
+    // 型号，窗口与最大输出取 api.openkodo.ai/api/public/models（2026-12-16），Lite 真 Key 实测通过（2026-12-16）
+    settingsConfig: {
+      npm: "@ai-sdk/openai-compatible",
+      name: "OpenKodo",
+      options: {
+        baseURL: "https://api.openkodo.ai/v1",
+        apiKey: "",
+        setCacheKey: true,
+      },
+      models: {
+        // 网关声明该型号只收 none / low / high / max；OpenCode 默认会生成 medium
+        "deepseek-v4.1-flash-1214": {
+          name: "DeepSeek V4.1 Flash",
+          reasoning: true,
+          limit: { context: 1000000, output: 65536 },
+          modalities: { input: ["text", "image"], output: ["text"] },
+          variants: {
+            low: { reasoningEffort: "low" },
+            medium: { disabled: true },
+            high: { reasoningEffort: "high" },
+            max: { reasoningEffort: "max" },
+          },
+        },
+        "glm-5.3": {
+          name: "GLM-5.3",
+          reasoning: true,
+          limit: { context: 1000000, output: 131072 },
+          modalities: { input: ["text"], output: ["text"] },
+        },
+        "glm-5.3-flash": {
+          name: "GLM-5.3 Flash",
+          reasoning: true,
+          limit: { context: 1000000, output: 131072 },
+          modalities: { input: ["text", "image"], output: ["text"] },
+        },
+      },
+    },
+    category: "third_party",
+    icon: "openkodo",
+    templateValues: {
+      apiKey: {
+        label: "API Key",
+        placeholder: "ok_live_...",
         editorValue: "",
       },
     },

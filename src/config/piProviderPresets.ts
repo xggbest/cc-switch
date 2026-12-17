@@ -120,15 +120,6 @@ const kimiModels = (): PiPresetModel[] => [
     }),
     compat: { ...KIMI_K3_COMPAT },
   },
-  piModel("moonshotai/kimi-k2.7-code", {
-    id: "kimi-k2.7-code",
-    thinkingProfile: "offUnsupported",
-  }),
-  piModel("moonshotai/kimi-k2.7-code-highspeed", {
-    id: "kimi-k2.7-code-highspeed",
-    thinkingProfile: "offUnsupported",
-  }),
-  piModel("moonshotai/kimi-k2.6", { id: "kimi-k2.6" }),
 ];
 
 const kimiForCodingModels = (): PiPresetModel[] => [
@@ -1300,8 +1291,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       models: aiCodeMirrorModels(),
     },
     category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "dmxapi",
     icon: "dmxapi",
   },
   {
@@ -3404,6 +3393,43 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     },
     category: "aggregator",
     icon: "aicoming",
+  },
+  {
+    name: "OpenKodo",
+    providerKey: "cc-switch-openkodo",
+    websiteUrl: "https://openkodo.ai",
+    apiKeyUrl: "https://openkodo.ai/dashboard/keys",
+    // 文档 openkodo.ai/docs/api：Chat Completions 走 /v1。只列 Lite 起每档套餐都含的
+    // 型号，窗口与最大输出取 api.openkodo.ai/api/public/models（2026-12-16），Lite 真 Key 实测通过（2026-12-16）
+    // 档位同该接口的 reasoning_efforts；thinking 字段按文档会原样转给上游
+    settingsConfig: {
+      name: "OpenKodo",
+      baseUrl: "https://api.openkodo.ai/v1",
+      api: "openai-completions",
+      apiKey: "",
+      models: [
+        {
+          ...piModel("deepseek/deepseek-flash", {
+            id: "deepseek-v4.1-flash-1214",
+            maxTokens: 65_536,
+            thinkingProfile: "deepseekV4",
+          }),
+          compat: { ...DEEPSEEK_THINKING_COMPAT },
+        },
+        piModel("zai/glm-5.3", {
+          id: "glm-5.3",
+          contextWindow: 1_000_000,
+          thinkingProfile: "lowMediumHighOnly",
+        }),
+        piModel("zai/glm-5.3-flash", {
+          id: "glm-5.3-flash",
+          contextWindow: 1_000_000,
+          thinkingProfile: "lowMediumHighOnly",
+        }),
+      ],
+    },
+    category: "third_party",
+    icon: "openkodo",
   },
 ];
 
