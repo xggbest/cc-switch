@@ -40,7 +40,7 @@
   "firstRunNotice": {
     "title": "CC Switch’e hoş geldiniz",
     "bodyDefault": "CC Switch; Claude Code, Codex, Gemini CLI ve diğer yapay zeka kodlama araçları arasında tek tıkla sağlayıcı değiştirmenizi ve MCP, Beceriler, Eklentiler ile oturumları tek yerden yönetmenizi sağlar.",
-    "bodyBackup": "Bu araçları daha önce yapılandırdıysanız, CC Switch mevcut kurulumunuzu otomatik olarak “default” adlı bir sağlayıcı olarak kaydetmiştir; önceki ayarlarınız kaybolmaz.",
+    "bodyBackup": "Bu araçları daha önce yapılandırdıysanız, CC Switch mevcut kurulumunuzu otomatik olarak “default” adlı bir sağlayıcı olarak kaydeder; önceki ayarlarınız kaybolmaz.",
     "bodyOfficial": "İstediğiniz zaman resmî varsayılanlara dönebilmeniz için “Official” ön ayarı da listede yer alır. Geçiş yaparken yalnızca uç nokta, anahtar ve model değişir; yapılandırma dosyanızdaki diğer ayarlar olduğu gibi kalır, böylece güvenle geçiş yapabilirsiniz."
   },
   "tutorial": {
@@ -86,7 +86,7 @@
     },
     "appsPage": {
       "title": "Uygulamalar ve kenar çubuğu",
-      "body": "Desteklenen CLI araçlarını buradan algılayıp kurun ve güncelleyin. Sağdaki anahtarlarla kenar çubuğu görünürlüğünü ayarlayabilir, kurulu satırları sürükleyerek sıralayabilirsiniz.",
+      "body": "Desteklenen CLI araçlarını buradan algılayıp kurun ve güncelleyin. Sağdaki anahtarlarla uygulamaları etkinleştirip devre dışı bırakabilirsiniz: devre dışı bırakılan uygulama kenar çubuğundan ve tepsiden kalkar, CC Switch de yapılandırmasını artık okumaz ve yazmaz. Kurulu satırları sürükleyerek sıralayabilirsiniz.",
       "callout": "Sağ üstten araç güncellemelerini denetleyebilir, kurulum çakışmalarını tanılama ile kontrol edebilir veya manuel kurulum/kaldırma komutlarını kopyalayabilirsiniz."
     },
     "usage": {
@@ -98,6 +98,38 @@
       "title": "Hesaplar ve abonelikler",
       "body": "Claude, GitHub Copilot, ChatGPT, xAI, Kimi, DeepSeek ve diğer abonelik oturumları ile kotaları tek yerden yönetin.",
       "callout": "Ayrı tarayıcı profilleri için bağlantıyı kopyalamak üzere otomatik tarayıcı açmayı kapatabilir veya sağ üstten tüm kotaları tek seferde yenileyebilirsiniz."
+    },
+    "setup": {
+      "appsTitle": "Yönetilecek uygulamalar",
+      "appsBody": "Bu kenar çubuğu listesi CC Switch'in yönettiği uygulamaları gösterir. Sağda sağlayıcılarını görmek için birini seçin. Kullandıklarınızı işaretleyin: Diğerleri görünmez ve CC Switch onların yapılandırmasını okumaz veya yazmaz.",
+      "appsCallout": "Bunu daha sonra Uygulamalar sayfasından istediğiniz zaman değiştirebilirsiniz. Öğreticiyi bu adımda atlarsanız tüm uygulamalar ve özellikler açılır.",
+      "featuresTitle": "Açılacak özellikler",
+      "featuresBody": "Kenar çubuğunun alt kısmındaki bu öğeler, uygulamalarınızın ortak kullandığı özelliklerdir. İhtiyacınız olmayanları kapatabilirsiniz: Girişi gizlenir ve CC Switch bu özellik için uygulama dosyalarını artık okumaz veya yazmaz (Hesaplar için yalnızca giriş gizlenir).",
+      "featuresCallout": "Bunu daha sonra Ayarlar → Genel bölümünden istediğiniz zaman değiştirebilirsiniz. Öğreticiyi bu adımda atlarsanız az önce seçtiğiniz uygulamalar korunur ve tüm özellikler açılır.",
+      "installed": "Yüklü",
+      "detecting": "Yüklü uygulamalar aranıyor…",
+      "noneDetected": "Yüklü uygulama bulunamadı, bu yüzden hepsi işaretlendi. Yalnızca kullandıklarınızı bırakın.",
+      "showOthers": "Diğer uygulamaları göster ({{count}})",
+      "allFeatures": "Tümünü seç",
+      "providersOnly": "Yalnızca sağlayıcı değiştirme",
+      "providersOnlyLeaves": "“{{action}}” yönlendirmeyi de kapatır; yönlendirme kullanan uygulamalar doğrudan bağlantıya döner.",
+      "modesBody": "Bazı uygulamalarda isteklerin nasıl gönderileceğini sayfanın üstünden seçebilirsiniz. Yönlendirme veya Birleştirme gerekmiyorsa işaretini kaldırın. Bunu daha sonra Ayarlar → Genel bölümünden istediğiniz zaman değiştirebilirsiniz.",
+      "modesCallout": "Öğreticiyi bu adımda atlarsanız daha önce seçtiğiniz uygulamalar ve özellikler korunur.",
+      "providersPending": "Bu uygulamada henüz sağlayıcı yok. Öğreticiyi bitirip kaydettiğinizde CC Switch, uygulamalarınızdaki mevcut yapılandırmayı sağlayıcı kartları olarak içe aktarır. Ardından kartın sağındaki Geçiş yap ya da Ekle düğmesine tıklayın.",
+      "finishCallout": "Seçtiğiniz uygulamalar, özellikler ve bağlantı modları kaydettiğinizde geçerli olur.",
+      "finish": "Kaydet ve başla",
+      "failed": "İlk kurulum kaydedilemedi",
+      "featureDesc": {
+        "mcp": "Uygulamalarınızdaki mevcut MCP sunucularını içe aktarır, tek yerden yönetir ve uygulamalar arasında eşitler.",
+        "skills": "Skills yükler ve yönetir, her uygulamanın skills klasörüne eşitler.",
+        "prompts": "Her uygulamanın istem dosyasını (CLAUDE.md veya AGENTS.md gibi) yönetir.",
+        "plugins": "Her uygulamanın resmi eklentilerini yükler, açar veya kapatır.",
+        "sessions": "Uygulamalarınızın geçmiş oturumlarına göz atar, arar ve devam ettirir.",
+        "auth": "Resmî hesaplarda oturum açar ve onları yönetir. Yalnızca API anahtarı kullanıyorsanız gerekmez.",
+        "usage": "Oturum günlüklerinden token kullanımını ve maliyeti hesaplar.",
+        "routing": "İstekleri bu bilgisayar üzerinden gönderir; yük devretme ve biçim dönüştürme sunar. Bazı sağlayıcılar için gereklidir.",
+        "stack": "Birden çok sağlayıcının modellerini istemcinin model listesinde toplar. Yönlendirme gerektirir."
+      }
     }
   },
   "apiKeyInput": {
@@ -285,6 +317,14 @@
       "grokAccount": {
         "xaiAccount": "xAI hesabı"
       },
+      "grokDesktopAccount": {
+        "default": "Masaüstü uygulamasını bağlama",
+        "defaultDescription": "Bu karta geçince masaüstü uygulamasındaki oturum değişmez",
+        "help": "Bu karta geçtiğinizde Grok Build Desktop da seçili hesaba geçer. Geçmeden önce masaüstü uygulamasını kapatın.",
+        "label": "Bağlı Grok Build Desktop hesabı",
+        "manage": "Grok Build Desktop hesaplarını yönet",
+        "cardHint": "Masaüstü: {{account}}"
+      },
       "officialManaged": {
         "addDescription": "Resmi hesaplar Auth Center üzerinden merkezi olarak yapılandırılır ve yönetilir. Eklenen her hesap hızlı geçiş için sağlayıcı sayfasında ayrı bir kart olarak otomatik görünür.",
         "manageAccounts": "Hesapları yönetmek için Auth Center'a git",
@@ -356,7 +396,7 @@
     "switchSuccess": "Geçiş başarılı!",
     "codexRestartRequired": "Başarıyla değiştirildi. Değişiklikleri uygulamak için istemciyi yeniden başlatın.",
     "geminiRestartRequired": "Başarıyla değiştirildi. Değişiklikleri uygulamak için Gemini CLI'yi yeniden başlatın.",
-    "grokBuildRestartRequired": "Başarıyla değiştirildi. Değişiklikleri uygulamak için Grok Build'yi yeniden başlatın.",
+    "grokBuildRestartRequired": "Başarıyla değiştirildi. Değişiklikleri uygulamak için Grok Build CLI'yı yeniden başlatın.",
     "claudeDesktopRestartRequired": "Başarıyla değiştirildi. Değişiklikleri uygulamak için Claude Desktop'yi yeniden başlatın.",
     "addToConfigSuccess": "Yapılandırmaya eklendi",
     "removeFromConfigSuccess": "Yapılandırmadan kaldırıldı",
@@ -404,7 +444,16 @@
       "migrationFinished": "{{count}} eski oturum taşındı. Devam etmek için Codex'i yeniden başlatın.",
       "migrationFailed": "Eski oturumlar taşınamadı: {{error}}. CC Switch bir sonraki açılışta yeniden deneyecek."
     },
-    "agyRestartRequired": "Geçiş yapıldı. Yeni agy oturumları hemen kullanır; Antigravity masaüstü uygulamasında geçerli olması için uygulamayı yeniden başlatın"
+    "agyRestartRequired": "Geçiş yapıldı. Yeni agy oturumları hemen kullanır; Antigravity masaüstü uygulamasında geçerli olması için uygulamayı yeniden başlatın",
+    "grokBuildDesktop": {
+      "restartRequired": "Grok Build Desktop ayarları güncellendi. Uygulamak için masaüstü uygulamasını yeniden başlatın.",
+      "running": "Grok Build Desktop çalıştığı için oradaki hesap değiştirilmedi. Uygulamayı kapatın, ardından \"Yeniden dene\"ye tıklayın.",
+      "notInitialized": "Grok Build Desktop'ta yeni Agents Window'a ait veri henüz olmadığı için eşitlenmedi. Orada Agents Window'u bir kez açın, ardından \"Yeniden dene\"ye tıklayın. Bu ileti yine görünürse yeni pencere hesabınızda henüz kullanılamıyor demektir.",
+      "hasOwnKeys": "Grok Build Desktop'ta kendi eklediğiniz API anahtarları olduğu için orada hiçbir şey değiştirilmedi. Bu sağlayıcıyı kullanmak için önce masaüstü uygulamasında bunları silin.",
+      "unsupportedCard": "Bu sağlayıcı Grok Build Desktop ile eşitlenemez. İnternetten erişilebilen OpenAI biçiminde bir API ve API anahtarı gerekir; tam istek URL'si kullanılamaz ve model adı claude- veya gemini- ile başlayamaz.",
+      "synced": "Grok Build Desktop eşitlendi.",
+      "failed": "Grok Build Desktop eşitlenemedi: {{error}}"
+    }
   },
   "confirm": {
     "deleteProvider": "Sağlayıcıyı Sil",
@@ -460,7 +509,7 @@
       "quotaPaceDisplayOff": "Kapalı",
       "quotaPaceDisplayHelp": "Kota çubuklarında tüketim hızı rozetlerinin ve zaman işaretçilerinin nerede gösterileceğini seçin.",
       "sidebarAndHeader": "Kenar çubuğu ve başlık",
-      "visibleApps": "Kenar çubuğunda gösterilen uygulamalar",
+      "visibleApps": "Etkin uygulamalar",
       "goToApps": "Uygulamaları seç",
       "updates": "Uygulamalarınızın yeni sürümleri",
       "checkToolUpdates": "Açılışta uygulama güncellemelerini kontrol et",
@@ -475,7 +524,7 @@
       "confirmDesktopRestartHelp": "Devre dışı bırakıldığında, bildirimlerde \"Uygulamayı yeniden başlat\"a tıklamak onay penceresini atlar ve çalışan masaüstü uygulamasını hemen yeniden başlatır."
     },
     "authCenter": {
-      "description": "Yönlendirme hizmetinin kimlik bilgilerini enjekte ettiği OAuth aboneliklerini (GitHub Copilot, ChatGPT ve xAI — Codex'in resmî oturum açma entegrasyonu hariç Yönlendirme modunda sağlayıcı olarak kullanılır), Claude, Kimi Code, Antigravity, WorkBuddy, CodeBuddy ile Qoder (Uygulamalar sayfasında seçilen sürüm için) resmî çoklu hesap geçişlerini ve DeepSeek Harness resmî oturum açmasını (tek hesap) yönetin.",
+      "description": "Yönlendirme hizmetinin kimlik bilgilerini enjekte ettiği OAuth aboneliklerini (GitHub Copilot, ChatGPT ve xAI — Codex'in resmî oturum açma entegrasyonu hariç Yönlendirme modunda sağlayıcı olarak kullanılır), Claude, Kimi Code, Antigravity, Grok Build Desktop, WorkBuddy, CodeBuddy ile Qoder (Uygulamalar sayfasında seçilen sürüm için) resmî çoklu hesap geçişlerini ve DeepSeek Harness resmî oturum açmasını (tek hesap) yönetin.",
       "beta": "beta"
     },
     "advanced": {
@@ -1195,6 +1244,26 @@
         "invalidResponse": "Hizmet geçersiz veri döndürdü",
         "unavailable": "Hizmet veri sağlayamadı"
       }
+    },
+    "features": {
+      "title": "Özellikler",
+      "help": "Kullanmadığınız özellikleri kapatabilirsiniz: girişi gizlenir ve CC Switch bu özellik için hiçbir uygulamanın dosyalarını okumaz veya yazmaz. Hesaplar için yalnızca giriş gizlenir, oturum açılmış hesaplar çalışmaya devam eder. Verileriniz korunur ve istediğiniz zaman yeniden açabilirsiniz.",
+      "turnedOn": "{{name}} açıldı",
+      "turnedOff": "{{name}} kapatıldı",
+      "offDesc": {
+        "mcp": "Uygulamalarınıza daha önce yazılmış MCP sunucuları olduğu gibi kalır. Yeniden açtığınızda seçimlerinize göre tekrar yazılır.",
+        "skills": "Uygulamalarınıza daha önce yüklenmiş Skills olduğu gibi kalır. Yeniden açtığınızda tekrar eşitlenir.",
+        "prompts": "CC Switch uygulamalarınızın istem dosyalarını artık okumaz ve yazmaz. İçerikleri olduğu gibi kalır.",
+        "plugins": "Yalnızca giriş gizlenir. Uygulamalarınızda yüklü eklentiler etkilenmez.",
+        "sessions": "CC Switch uygulamalarınızın oturum kayıtlarını artık okumaz. Oturum dosyaları etkilenmez.",
+        "auth": "Yalnızca giriş gizlenir. Oturum açılmış hesaplar çalışmaya devam eder. Bir ChatGPT, xAI veya GitHub Copilot hesabında tekrar oturum açılması gerektiğinde giriş yeniden görünür.",
+        "usage": "CC Switch artık oturum günlüklerinden kullanım içe aktarmaz. Yönlendirme üzerinden geçen istekler kaydedilmeye devam eder.",
+        "routing": "Yerel yönlendirme ayarları ve bağlantı modu seçimi gizlendi. Yönlendirme hedefleri, yedek sıraları ve birleştirme listeleri korunur.",
+        "stack": "Sağlayıcı sayfalarında Birleştirme artık görünmez. Birleştirme listeleri korunur; yeniden açtığınızda kaldığınız yerden devam edersiniz."
+      },
+      "willLeaveRoute": "Kapatırsanız bu özelliği kullanan uygulamalar doğrudan bağlantıya döner.",
+      "leftRoute": "Doğrudan bağlantıya dönen uygulamalar: {{apps}}.",
+      "stackNeedsRouting": "Önce Yönlendirme'yi açın."
     }
   },
   "apps": {
@@ -1363,7 +1432,13 @@
     "keyFieldsHint": "Sağlayıcıyı takip etmek için varsayılan model (models.default) ve işaret ettiği model tablosu; geri kalan her şey Grok Build genel ayarlarıdır ve kaydettikten sonra her sağlayıcı için geçerlidir.",
     "inactiveFieldsHint": "Bu sağlayıcıya daha eski bir sürümle kaydedilmiş; geçiş artık bunları uygulamamaktadır. TOML'yi kopyalamak ve ihtiyacınız varsa yukarıya yapıştırmak için birine tıklayın.",
     "inactiveFieldCopied": "Kopyalandı",
-    "routeOnlySettingsHint": "Aşağıdaki ayarlar yalnızca yönlendirme modunda geçerlidir."
+    "routeOnlySettingsHint": "Aşağıdaki ayarlar yalnızca yönlendirme modunda geçerlidir.",
+    "desktopSync": {
+      "label": "Grok Build Desktop ile eşitle",
+      "description": "Bu sağlayıcıya geçtiğinizde URL ve API anahtarı masaüstü uygulamasına da yazılır ve uygulama yeniden başlatılınca geçerli olur. Masaüstü istekleri, anahtar dahil, Grok Build sunucularından geçer; Plus planında kullanılamaz. Sonradan masaüstü uygulamasında eklediğiniz anahtarlar bir sonraki geçişte değiştirilebilir. Kapalıyken yalnızca Grok Build CLI değiştirilir.",
+      "chip": "Masaüstüyle eşitlenir",
+      "chipTitle": "Bu sağlayıcıya geçtiğinizde URL ve API anahtarı Grok Build Desktop'a da yazılır."
+    }
   },
   "sessionManager": {
     "searchPlaceholder": "Başlıkları, klasörleri, ilk/son mesajları veya oturum kimliklerini arayın",
@@ -1731,8 +1806,7 @@
       "alltokens": "AllTokens; güvenilir hizmet, şeffaf ücretlendirme ve GPT, Claude, Gemini, Grok, DeepSeek, GLM, Kimi ve diğer önde gelen modellere erişim sağlayan kullandıkça öde platformuyla her yapay zekâ isteğini istikrarlı ve güvenilir kılmayı hedefler. Kaydolduğunuzda $1 deneme bakiyesi kazanın!",
       "alltokens_si": "AllTokens SI, istikrar ve güvenilirliği temel alan kurumsal bir yapay zekâ token aktarım ve ekip iş birliği platformudur. Üyeler, anahtarlar, kullanım ve bakiye tek bir şirket konsolunda yönetilir; açık izinler ve harcama sınırları ekip kullanımının izlenebilir ve denetimli olmasını sağlar.",
       "openmodel": "OpenModel, desteklenen modellerde Codex için %90'a, Claude Code için %60'a varan uygulamaya özel indirimler sunar. Bu bağlantıyla kaydolup \"cc-switch\" promosyon kodunu kullanan CC Switch kullanıcıları ilk yüklemelerinde %10 indirim kazanır!",
-      "buytoken": "BuyToken; Claude Code, Codex, DeepSeek ve daha fazlası için kurumsal düzeyde eşzamanlılık ve hızlı faturalandırma sunan, uzun süreli ve istikrarlı kullanım için tasarlanmış bir yönlendirme hizmetidir. CC Switch kullanıcıları bu bağlantı üzerinden kaydolduklarında 3 ¥ deneme kredisi ve ilk yüklemelerinde %10 indirim kazanır.",
-      "ospreyai": "ACS OspreyAI, geliştiriciler ve işletmeler için tek noktadan çoklu model API platformudur. Tek bir API anahtarıyla Claude, Gemini, GPT, GLM, Kimi, Qwen, DeepSeek ve Tencent Hunyuan dahil önde gelen Çin ve uluslararası modellere erişebilirsiniz. Platform, OpenAI, Anthropic ve diğer yaygın API protokolleriyle uyumludur; Claude Code, Codex, OpenCode, Pi ve Hermes gibi popüler yapay zekâ araçlarıyla çalışır. Uluslararası modeller resmî fiyatlardan %20–40, Çin modelleri ise %30–50 daha ucuzdur. Birleşik bakiye yükleme, birleşik faturalandırma, kullanım takibi ve esnek model geçişi sayesinde yapay zekâ uygulama geliştirme, içerik üretimi ve otomatik iş akışları için uygundur. Bu bağlantı üzerinden hesap oluşturarak indirim kazanın ve Çin'den ve dünyadan önde gelen modellere hızla bağlanın."
+      "buytoken": "BuyToken; Claude Code, Codex, DeepSeek ve daha fazlası için kurumsal düzeyde eşzamanlılık ve hızlı faturalandırma sunan, uzun süreli ve istikrarlı kullanım için tasarlanmış bir yönlendirme hizmetidir. CC Switch kullanıcıları bu bağlantı üzerinden kaydolduklarında 3 ¥ deneme kredisi ve ilk yüklemelerinde %10 indirim kazanır."
     },
     "presets": {
       "ucloud": "Compshare",
@@ -1823,10 +1897,6 @@
     "quickSetModels": "Hızlı Ayar",
     "quickSetSuccess": "Tüm rollere uygulanan model adı",
     "advancedOptionsToggle": "Gelişmiş Seçenekler",
-    "categoryOfficial": "Resmi",
-    "categoryCnOfficial": "Açık Kaynak Resmi",
-    "categoryAggregation": "Birleştirme",
-    "categoryThirdParty": "Üçüncü Taraf",
     "fetchModels": "Modelleri Getir",
     "fetchingModels": "Getiriliyor...",
     "searchModelPlaceholder": "Modelleri ara...",
@@ -1858,6 +1928,7 @@
     "fetchModelsNeedEndpoint": "Lütfen önce API uç noktasını doldurun",
     "fetchModelsNeedConfig": "Lütfen önce API uç noktasını ve API Anahtarını doldurun",
     "fetchModelsAuthFailed": "API Anahtarı geçersiz veya izni yok",
+    "fetchModelsAccessDenied": "Model listesi alınırken sunucu bir erişim reddi sayfası döndürdü (HTTP {{status}}). API adresini ve erişim kısıtlamalarını kontrol edin.",
     "fetchModelsNotSupported": "Bu sağlayıcı model listesinin getirilmesini desteklemiyor",
     "fetchModelsEndpointNotFound": "Ulaşılabilir model uç noktası bulunamadı. Lütfen Temel URL'yi kontrol edin veya sağlayıcının bu API'yi gösterip göstermediğini onaylayın.",
     "fetchModelsTimeout": "İstek zaman aşımına uğradı, lütfen ağ bağlantısını kontrol edin",
@@ -2056,6 +2127,7 @@
     "promptCacheRoutingDisabled": "Devre dışı",
     "promptCacheRoutingHint": "Otomatik: prompt_cache_key'i yalnızca bilinen uyumlu yukarı akışlara gönder. Açık: diğer uyumlu ağ geçitleri için. Kapalı: Bilinmeyen alanları reddeden katı ağ geçitlerinden 400'lerden kaçının.",
     "contextWindow1M": "1 Milyon Bağlam Penceresi",
+    "contextWindow500K": "500 Bin Bağlam Penceresi",
     "autoCompactLimit": "Otomatik Sıkıştırma Limiti",
     "defaultModelLabel": "Varsayılan Model",
     "defaultModelPlaceholder": "örneğin gpt-6.2-sol",
@@ -2259,6 +2331,26 @@
     "regionLabel": "Bölge"
   },
   "usage": {
+    "export": {
+      "button": "Dışa aktar…",
+      "title": "Kullanım verilerini dışa aktar",
+      "description": "Yerel kullanım veritabanındaki kullanım istatistiklerini ve istek günlüklerini dosyaya aktarın. Biçim ve kapsamı seçin, ardından kaydetme konumunu belirleyin.",
+      "formatLabel": "Dosya biçimi",
+      "formatExcel": "Excel çalışma kitabı (.xlsx)",
+      "formatExcelHint": "Genel bakış, istek günlükleri, sağlayıcı istatistikleri, model istatistikleri, günlük istatistikler ve dışa aktarma bilgilerini içerir.",
+      "formatCsv": "CSV dosyası (.csv)",
+      "formatCsvHint": "Yalnızca istek günlüğü satırları; Excel uyumluluğu için BOM'lu UTF-8.",
+      "scopeLabel": "Dışa aktarma kapsamı",
+      "scopeFiltered": "Geçerli filtrelerle eşleşen kayıtlar",
+      "scopeAll": "Mevcut tüm geçmiş kayıtlar",
+      "scopeAllHint": "Geçerli uygulama, sağlayıcı, model, durum ve zaman filtrelerini yok sayar.",
+      "currentFilters": "Geçerli filtreler",
+      "privacyNote": "Yalnızca yerel olarak dışa aktarılır. API anahtarları, istemler ve istek gövdeleri asla dahil edilmez. Hata mesajı sütunu, sağlayıcının döndürdüğü özgün hata metnini içerir; kimlik bilgileri bu metinden çıkarılır.",
+      "action": "Dışa aktar",
+      "exporting": "Dışa aktarılıyor…",
+      "success": "{{count}} istek kaydı {{path}} konumuna dışa aktarıldı",
+      "failed": "Dışa aktarma başarısız: {{error}}"
+    },
     "subtitle": "Yapay zeka modeli kullanımını ve maliyet istatistiklerini görüntüleyin",
     "presetToday": "Bugün",
     "preset1d": "Son 24 saat",
@@ -2650,6 +2742,7 @@
     "settings": {
       "title": "Kullanım ayarları",
       "pricingSummary": "Milyon token başına model fiyatlarını belirleyin veya models.dev / modelinfo.dev üzerinden eşitleyin.",
+      "exportSummary": "Geçerli filtre sonuçlarını veya tüm geçmişi Excel ya da CSV dosyası olarak kaydedin.",
       "managePricing": "Fiyatlandırmayı yönet…"
     }
   },
@@ -3811,7 +3904,7 @@
     "prompts": "İstemler",
     "sessions": "Oturumlar",
     "apps": "Uygulamalar",
-    "appsTitle": "Uygulamalar: yükleyin, yükseltin, kenar çubuğunda hangilerinin gösterileceğini seçin",
+    "appsTitle": "Uygulamalar: yükleyin, yükseltin, hangilerinin etkin olacağını seçin",
     "appsHasUpdate": "Uygulamalar · güncellemeler mevcut",
     "settings": "Ayarlar",
     "settingsHasUpdate": "Ayarlar · yeni bir CC Switch sürümü mevcut",
@@ -3825,10 +3918,16 @@
   },
   "appsPage": {
     "showInSidebar": "Kenar çubuğunda {{name}}'yi göster",
+    "enableApp": "{{name}} uygulamasını etkinleştir",
+    "hiddenInSidebar": "Kenar çubuğundan gizlendi. Yeniden göstermek için tıklayın",
+    "appEnabled": "{{name}} etkinleştirildi",
+    "appDisabled": "{{name}} devre dışı bırakıldı",
+    "appDisabledDesc": "CC Switch yapılandırmasını artık okumaz ve yazmaz. Mevcut veriler ve yapılandırma dosyaları olduğu gibi kalır.",
+    "appDisabledRouteDesc": "Önce Yönlendirme modundan Doğrudan moda geri alındı. CC Switch yapılandırmasını artık okumaz ve yazmaz. Mevcut veriler ve yapılandırma dosyaları olduğu gibi kalır.",
     "lastChecked": "Son kontrol: {{time}}",
     "neverChecked": "Güncellemeler henüz kontrol edilmedi",
     "helpTitle": "Uygulamalar",
-    "helpBody": "Komut satırı uygulamalarını buradan yükleyip yükseltin ve kenar çubuğunda hangilerinin gösterileceğini seçin.",
+    "helpBody": "Komut satırı uygulamalarını buradan yükleyip yükseltin ve hangilerinin etkin olacağını seçin.",
     "checking": "Kontrol ediliyor…",
     "checkUpdates": "Güncellemeleri kontrol edin",
     "moreActions": "Daha fazla işlem",
@@ -3867,8 +3966,8 @@
     "sectionNotInstalled": "Yüklü değil · {{count}}",
     "dragHandle": "{{name}} öğesini yeniden sıralamak için sürükleyin",
     "columnVersion": "Sürüm",
-    "columnVisible": "Göster",
-    "visibleHelp": "Kapalıyken uygulama artık kenar çubuğunda, tepsi menüsünde, MCP / Skills uygulama sütunlarında veya İstemler ve Oturumlar'daki uygulama seçicilerde görünmez. Yalnızca gizlenir: sağlayıcıları, MCP sunucuları ve diğer ayarları yerinde kalır, kendi yapılandırma dosyalarına da dokunulmaz.",
+    "columnVisible": "Etkin",
+    "visibleHelp": "Kapalıyken CC Switch uygulamayı artık yönetmez: uygulama kenar çubuğunda, tepsi menüsünde, MCP / Skills uygulama sütunlarında veya İstemler ve Oturumlar'daki uygulama seçicilerde görünmez; CC Switch de yapılandırma dosyalarını okumaz ve yazmaz, oturum kullanımını içe aktarmaz. Sağlayıcıları, MCP sunucuları ve diğer verileri yerinde kalır, kendi yapılandırma dosyalarına da dokunulmaz; yeniden açtığınızda eşitleme sürer. Yönlendirme modundaki uygulama önce Doğrudan moda geri alınır.",
     "desktopHelp": "Claude Desktop için kullanılabilir yöntemleri görmek üzere Kur seçeneğini kullanın. CC Switch, uygulamaya yapılandırma dosyası üzerinden bağlanır.",
     "desktopUnsupported": "Bu sistemde desteklenmiyor",
     "desktopConnected": "Bağlı",
@@ -3911,6 +4010,7 @@
     "wslFlag": "Bayrak",
     "workbuddyHelp": "WorkBuddy bir masaüstü uygulamasıdır; buradan kurulamaz veya yükseltilemez, kendini günceller. CC Switch ona seçilen sürümün yapılandırma dosyası (~/.workbuddy/models.json veya ~/.workbuddy-ai/models.json) üzerinden bağlanır.",
     "agyDesktopHelp": "Antigravity Desktop kendini günceller; buradan kurulamaz veya kaldırılamaz. ~/.gemini/config altındaki MCP, Skills ve istem yapılandırmasını Antigravity CLI ile ve kenar çubuğundaki aynı Antigravity girişini paylaşır; bu girişi yukarıdaki Antigravity CLI satırının anahtarı gösterir veya gizler. Yükleyiciyle kurulmamış kopyalar (örneğin arşivden çıkarılıp doğrudan çalıştırılanlar) \"Algılanamadı\" olarak görünebilir; bu, yapılandırmayı etkilemez.",
+    "grokBuildDesktopHelp": "Grok Build Desktop kendini günceller; buradan kurulamaz veya kaldırılamaz. Kenar çubuğunda Grok Build CLI ile aynı Grok Build girişini paylaşır; görünüp görünmeyeceğini yukarıdaki Grok Build satırındaki anahtar belirler. Oturum açılan hesabı Auth Center'dan değiştirebilir, bir sağlayıcıda eşitlemeyi açarak URL ve API anahtarını da yazdırabilirsiniz. MCP ve eklentiler de eşitlenir, Skills ise CLI ile ortaktır. Yükleyiciyle kurulmamış kopyalar \"Algılanamadı\" olarak görünebilir; bu, yapılandırmayı etkilemez.",
     "dshDesktopHelp": "DeepSeek Harness Desktop, birlikte gelen dsh CLI ile birlikte kendini günceller; buradan kurulamaz veya kaldırılamaz. ~/.dsh altındaki yapılandırma, MCP, Skills ve istem ayarlarını DeepSeek Harness CLI ile ve kenar çubuğundaki aynı DeepSeek Harness girişini paylaşır; bu girişi yukarıdaki DeepSeek Harness satırının anahtarı gösterir veya gizler. Yükleyiciyle kurulmamış kopyalar (örneğin arşivden çıkarılıp doğrudan çalıştırılanlar) \"Algılanamadı\" olarak görünebilir; bu, yapılandırmayı etkilemez.",
     "opencodeDesktopHelp": "OpenCode Desktop, birlikte gelen opencode-cli ile birlikte kendini günceller; buradan kurulamaz veya kaldırılamaz. ~/.config/opencode altındaki yapılandırma, MCP, Skills ve istem ayarlarını OpenCode CLI ile ve kenar çubuğundaki aynı OpenCode girişini paylaşır; bu girişi yukarıdaki OpenCode satırının anahtarı gösterir veya gizler. Yükleyiciyle kurulmamış kopyalar (örneğin arşivden çıkarılıp doğrudan çalıştırılanlar) \"Algılanamadı\" olarak görünebilir; bu, yapılandırmayı etkilemez.",
     "zcodeHelp": "ZCode bir masaüstü uygulamasıdır; buradan kurulamaz veya güncellenemez, kendini günceller. CC Switch ona yapılandırma dosyası (~/.zcode/v2/provider_config.json) üzerinden bağlanır.",
@@ -4059,7 +4159,9 @@
       "routeAndUse": "Yönlendirmeyi başlatın ve kullanın",
       "agyStackNoteMembers": "{{names}} toplam {{count}} model ekler; bunlar Antigravity model seçicisinde ccs- ön ekiyle görünür.",
       "agyStackNoteOtherProtocol": "{{names}} varsayılandan farklı bir protokol kullandığı için modelleri yayımlanmaz; listede kalırlar.",
-      "agyLeaveStackNote": "ccs- ile başlayan toplanmış modeller Antigravity model seçicisinden kaybolur. Toplama listesi korunur ve yeniden toplamaya geçtiğinizde geri gelirler. Bunlardan birini kullanıyorsanız normal bir model seçin."
+      "agyLeaveStackNote": "ccs- ile başlayan toplanmış modeller Antigravity model seçicisinden kaybolur. Toplama listesi korunur ve yeniden toplamaya geçtiğinizde geri gelirler. Bunlardan birini kullanıyorsanız normal bir model seçin.",
+      "needsRouteFeatureOff": "Yönlendirme şu anda kapalı. Devam ederseniz önce açılır.",
+      "turnOnRouteAndUse": "Yönlendirmeyi açın ve kullanın"
     },
     "help": {
       "title": "Bağlantı modları nasıl farklılık gösterir?",
@@ -4763,7 +4865,7 @@
       "helpTitle": "{{service}} hesapları nasıl kullanılır?",
       "copilotHelp": "Claude Code, Claude Desktop ve Codex'deki GitHub Copilot ön ayarları ve Copilot CLI'nin resmi oturum açma bağlaması tarafından kullanılır. Seçilmiş bir hesaba sahip olmayan sağlayıcılar Varsayılan hesabı kullanır.",
       "chatgptHelp": "Claude Code ve Claude Desktop'deki ChatGPT ön ayarları ve Codex'nin resmi oturum açma bağlaması tarafından kullanılır. Seçilmiş bir hesaba sahip olmayan sağlayıcılar Varsayılan hesabı kullanır.",
-      "xaiHelp": "Claude Code, Claude Desktop ve Codex'deki xAI ön ayarları ve Grok Build'in resmi oturum açma bağlaması tarafından kullanılır. Seçilmiş bir hesaba sahip olmayan sağlayıcılar Varsayılan hesabı kullanır.",
+      "xaiHelp": "Claude Code, Claude Desktop ve Codex'deki xAI ön ayarları ve Grok Build CLI'nın resmi oturum açma bağlaması tarafından kullanılır. Seçilmiş bir hesaba sahip olmayan sağlayıcılar Varsayılan hesabı kullanır.",
       "agyHelp": "Antigravity Desktop ve CLI (agy) için ortak resmî oturum açma. Aynı anda yalnızca bir hesap oturum açabilir. Değiştir, seçilen hesabı yazar ve masaüstü uygulaması durumunu temizler; Antigravity yeniden açıldığında geçerli olur. Hesap ekle, tarayıcınızda yetkilendirmeniz için agy üzerinden bir oturum açma bağlantısı alır (eski agy sürümleri bir terminal açar; agy yüklü değilse ama masaüstü uygulaması varsa, orada oturum açmanız için masaüstü uygulaması açılır). Kota agy'nin kendi /usage komutuyla sorgulanır, bu yüzden yalnızca şu anda oturum açmış hesap kontrol edilebilir; diğer hesaplar önbellekteki son kotayı gösterir.",
       "codebuddyHelp": "CodeBuddy'un resmi oturumu (Çin ve uluslararası siteler). Hesap değiştirmek için hesabın … menüsünden \"CodeBuddy için bu hesaba geç\" seçeneğini kullanın ya da sağlayıcı listesinde bu hesaba bağlı \"CodeBuddy Resmi Oturum\" kartını ekleyin. \"Hesap ekle\" codebuddy'yi bir terminalde açar ve bitince hesabı buraya ekler; CodeBuddy zaten oturum açmışsa oturum geçici olarak kapatılır, vazgeçerseniz geri yüklenebilir. Belirteçleri CodeBuddy kendisi yeniler.",
       "qoderHelp": "{{app}} için resmî oturum. Çin ve uluslararası sürümlerin hesapları ayrıdır. Hesap değiştirmek için hesabın … menüsünden \"{{app}} için bu hesaba geç\" seçeneğini kullanın ya da sağlayıcı listesinde bu hesaba bağlı resmî kartı ekleyin. \"Hesap ekle\" oturumu tarayıcıda açar ve {{app}} uygulamasının geçerli hesabını değiştirmez. Hesabı silmek yalnızca CC Switch'te kayıtlı oturumu kaldırır; {{app}} oturumu açık kalır.",
@@ -4771,6 +4873,7 @@
       "claudeHelpWsl": "Resmi Claude Code abonelik hesapları (Pro / Max / Team). Claude yapılandırma klasörü WSL'deyken henüz desteklenmiyor.",
       "claudeHelp": "Resmi Claude Code abonelik hesapları (Pro / Max / Team). Resmi bir Claude kartında hesap seçin: karta geçtiğinizde Claude Code'un oturumu hemen o hesaba değişir. Birden çok hesabı aynı anda kullanmak için karttaki Terminal aç seçeneğini kullanın. Oturum belirteçleri bu bilgisayarda kalır; hiçbir zaman yüklenmez, yenilenmez veya oturumu kapatılmaz. İlk geçişte Claude Code'un o an oturum açtığı hesap kaydedilir; geçiş yapmak Remote Control'ü sonlandırır ve istem önbelleğini yeniden oluşturur.",
       "workbuddyHelp": "{{app}} masaüstü uygulamasının resmi oturumu. CC Switch sizin yerinize {{app}}'de oturum açamaz; yalnızca {{app}}'nin oturum açtığı hesabı (oturum dosyalarının anlık görüntüsü) kaydedebilir. Hesap değiştirmek için hesabın … menüsünden “{{app}} için bu hesaba geç” seçeneğini kullanın ya da sağlayıcı listesinde bu hesaba bağlı WorkBuddy Resmi Oturum kartını ekleyin (aynı anda yalnızca bir resmi kart eklenmiş olur). Anlık görüntüler yalnızca bu bilgisayarda çalışır ve senkronize edilmez.",
+      "grokbuildDesktopHelp": "Grok Build Desktop'ın resmi oturumları; Grok Build CLI'nın xAI hesaplarından ayrıdır. CC Switch onun yerine oturum açamaz, yalnızca o anda açık olan hesabı kaydeder. Hesap değiştirmek için masaüstü uygulamasını kapatın, ardından hesabın \"…\" menüsünden \"Grok Build Desktop için bu hesaba geç\" seçeneğini kullanın veya hesabı bir Grok Build resmi kartına bağlayın. Anlık görüntüler yalnızca bu bilgisayarda geçerlidir ve bulutla eşitlenmez.",
       "stepcodeHelp": "Step Code için resmi Step Plan oturum açmaları (Çin ve Global siteleri). Hesap değiştirmek için hesabın … menüsünden \"Step Code'u bu hesaba geçir\"i seçin veya sağlayıcı listesinde bir \"Step Plan (Resmi Hesap)\" kartını etkinleştirin. \"Hesap ekle\", OAuth girişi için tarayıcıyı açar ve tamamladığınızda hesabı buraya ekler."
     },
     "addAccount": "Hesap ekle",
@@ -4838,6 +4941,8 @@
       "pasteLabel": "Yetkilendirme kodu veya geri çağırma URL'si",
       "pasteSubmit": "Gönder",
       "pasteSubmitted": "Gönderildi, oturum açma tamamlanıyor…",
+      "loginVerificationRequired": "Google önce bu hesabın doğrulanmasını istiyor, yeniden denemek işe yaramaz. Antigravity masaüstü uygulamasında bu hesapla oturum açın ya da terminalde agy login çalıştırıp verdiği bağlantıyı açın. Doğrulama bitince buraya dönüp \"Geçerli hesabı içe aktar\" düğmesine tıklayın.",
+      "loginFailedDetail": "agy hatası: {{detail}}",
       "pendingNoteDesktop": "agy CLI bulunamadı — masaüstü uygulaması girişine geçildi: eklenecek hesapla Antigravity masaüstü uygulamasında oturum açın (mevcut oturum etkilenmez). Tamamlandığında buraya otomatik eklenir. Aynı hesapla yeniden oturum açmak yeni hesap sayılmaz; önce masaüstü uygulamasında çıkış yapın.",
       "reopenTerminal": "Terminali yeniden aç",
       "openDesktop": "Antigravity'yi aç",
@@ -4934,6 +5039,29 @@
     "autoQuota": {
       "title": "Kotayı otomatik sorgula",
       "description": "Kapalıyken resmi hesap kotaları yalnızca yenile düğmesine tıkladığınızda sorgulanır: Yetkilendirme Merkezi’ni açmak, kartların zamanlanmış yenilemeleri ve tepsi simgesinin üzerine gelmek kotaları sorgulamaz."
+    },
+    "grokbuildDesktop": {
+      "addedOn": "{{date}} tarihinde kaydedildi",
+      "alreadyBody": "Başka bir hesap eklemek için Grok Build Desktop'ı kapatın ve \"Başka bir hesapla giriş yap\" seçeneğine tıklayın (yalnızca bu bilgisayardaki oturumu temizler, sunucudan çıkış yapmaz). Yeniden açılan masaüstü uygulamasında giriş yapın, sonra buraya dönüp \"Hesap ekle\"ye tıklayın.",
+      "alreadyTitle": "Geçerli giriş yapılan hesap zaten kayıtlı (anlık görüntü güncellendi)",
+      "empty": "Henüz Grok Build Desktop hesabı yok. Önce Desktop uygulamasında giriş yapın, ardından geçerli oturumu kaydetmek için \"Hesap ekle\"ye tıklayın.",
+      "importNow": "İçe aktar",
+      "localOnly": "Anlık görüntüler yalnızca bu bilgisayarda çalışır (belirteçler işletim sistemi anahtar deposuyla korunur) ve bulutla eşzamanlanmaz.",
+      "notImportedTitle": "Masaüstü uygulamasında {{login}} hesabı açık, ancak henüz buraya kaydedilmedi.",
+      "openApp": "Grok Build Desktop'ı Aç",
+      "prepareNewLogin": "Başka bir hesapla giriş yap",
+      "preparedNewLogin": "Geçerli hesap kaydedildi ve masaüstü uygulamasının bu bilgisayardaki oturumu temizlendi. Grok Build Desktop'ta başka bir hesapla giriş yapın, sonra buraya dönüp \"Hesap ekle\"ye tıklayın.",
+      "removeNote": "Yalnızca CC Switch içindeki anlık görüntüyü kaldırır; Grok Build Desktop oturumu açık kalır.",
+      "runningBody": "Hesap değiştirmeden veya başka bir hesapla giriş yapmadan önce lütfen Grok Build Desktop'ı manuel olarak kapatıp tekrar deneyin; aksi halde Desktop çıkarken eski oturumu üzerine yazar.",
+      "runningTitle": "Grok Build Desktop çalışıyor",
+      "signedOutBody": "Grok Build Desktop içinde giriş yaptıktan sonra geri dönüp \"Hesap ekle\"ye tıklayın.",
+      "signedOutTitle": "Grok Build Desktop şu anda çıkış yapmış durumda",
+      "statusLoadFailed": "Grok Build Desktop hesapları okunamadı. Lütfen tekrar deneyin.",
+      "unrecognizedBody": "Geçerli oturum henüz tanınamıyor; veri kaybını önlemek için hesap değiştirmeden önce olduğu gibi geçici olarak saklanacak.",
+      "unrecognizedTitle": "Etkin Grok Build Desktop oturumu tanınamadı",
+      "switched": "Grok Build Desktop hesabı değiştirildi. Etkili olması için masaüstü uygulamasını yeniden açın.",
+      "notInstalledTitle": "Grok Build Desktop algılanmadı",
+      "notInstalledBody": "Bu bilgisayarda kurulum veya oturum kaydı bulunamadı. Uygulamayı kurup oturum açın, sonra buraya dönüp \"Hesap ekle\"ye tıklayın."
     },
     "sections": {
       "button": "Özelleştir",
